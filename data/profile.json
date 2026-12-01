@@ -8,8 +8,12 @@
   "since": "feb 2022"
  },
  "repos": {
-  "total": 42,
+  "total": 43,
   "recent": [
+   {
+    "name": "FIGURINHA_BOT",
+    "language": "TypeScript"
+   },
    {
     "name": "PORTFOLIO_RECRUITER_MODE",
     "language": "TypeScript"
@@ -17,29 +21,25 @@
    {
     "name": "SCRIPT_EXTRACT_BOOK",
     "language": "JavaScript"
-   },
-   {
-    "name": "ONLINKS-FRONTEND--DEV",
-    "language": "TypeScript"
    }
   ]
  },
  "langs": [
   {
    "name": "TypeScript",
-   "pct": 39.5
+   "pct": 41
   },
   {
    "name": "JavaScript",
-   "pct": 34.2
+   "pct": 33.3
   },
   {
    "name": "CSS",
-   "pct": 18.4
+   "pct": 17.9
   },
   {
    "name": "HTML",
-   "pct": 5.3
+   "pct": 5.1
   },
   {
    "name": "Sass",
@@ -47,10 +47,10 @@
   }
  ],
  "contrib": {
-  "total": 4932,
-  "activeDays": 307,
-  "days": 366,
-  "drawn": 4932,
+  "total": 4954,
+  "activeDays": 308,
+  "days": 367,
+  "drawn": 4954,
   "maxDay": 70,
   "maxWeek": 241,
   "from": "2025-11-30",
@@ -677,14 +677,15 @@
      4,
      28,
      22,
-     2
+     14
     ]
    },
    {
     "firstDay": "2026-11-29",
     "days": [
-     26,
-     2
+     27,
+     4,
+     7
     ]
    }
   ]
