@@ -3,8 +3,8 @@
      a montagem em caracteres vem de data/ascii-frames.json (prep_ascii.py) -->
 
 <div align="center">
-  <a href="https://augustowestphal.netlify.app"><img src="./assets/about-blog.svg" width="820"
-       alt="agent://blog — três retratos de Augusto Caetano Westphal em montagem de caracteres, da mesma sessão: agachado sobre um banco de concreto segurando um asterisco luminoso; agachado no banco entre dois símbolos luminosos apoiados nele; deitado de lado sobre o banco, com o mesmo asterisco. writing · soon. Escrevo sobre tudo que envolve a área de tecnologia: problemas e soluções técnicas, código, boas práticas, opiniões e mais." /></a>
+  <a href="https://www.augustowestphal.com.br/blog"><img src="./assets/about-blog.svg" width="820"
+       alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código e boas práticas. Partículas formam três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
 </div>
 
 <br />
@@ -60,4 +60,4 @@
 
 <!-- sem espaço entre as tags: o branco entre <img> inline viraria medianiz
      do navegador e a fileira não fecharia nos 820 do terminal abaixo -->
-<p align="center"><a href="https://www.augustowestphal.com.br/"><img src="./assets/link-portfolio.svg" width="205" alt="portfolio — augustowestphal.netlify.app" /></a><a href="https://www.linkedin.com/in/augusto-westphal/"><img src="./assets/link-linkedin.svg" width="205" alt="linkedin — linkedin.com/in/augusto-westphal" /></a><a href="https://github.com/AugustoGitH"><img src="./assets/link-github.svg" width="205" alt="github — github.com/AugustoGitH" /></a><a href="mailto:augustoc.westphal.ltda@gmail.com"><img src="./assets/link-email.svg" width="205" alt="email — augustoc.westphal.ltda@gmail.com" /></a></p>
+<p align="center"><a href="https://www.augustowestphal.com.br/"><img src="./assets/link-portfolio.svg" width="205" alt="portfolio — www.augustowestphal.com.br" /></a><a href="https://www.linkedin.com/in/augusto-westphal/"><img src="./assets/link-linkedin.svg" width="205" alt="linkedin — linkedin.com/in/augusto-westphal" /></a><a href="https://github.com/AugustoGitH"><img src="./assets/link-github.svg" width="205" alt="github — github.com/AugustoGitH" /></a><a href="mailto:augustoc.westphal.ltda@gmail.com"><img src="./assets/link-email.svg" width="205" alt="email — augustoc.westphal.ltda@gmail.com" /></a></p>

@@ -52,6 +52,13 @@ export const ASCII = Object.freeze({
   GUTTER: 2,                    // colunas em branco entre um quadro e o próximo
   W: GEO.CANVAS.W - PAD * 2,    // 796 — fixada por textLength, não medida
   FILL: T.ink,
+  PARTICLES: Object.freeze({
+    COL_STEP: 4, ROW_STEP: 2, GROUPS: 32,
+    // Ângulo áureo para distribuir direções sucessivas pelo círculo.
+    ANGLE: Math.PI * (3 - Math.sqrt(5)),
+    SPREAD_X: 165, SPREAD_Y: 84, MAX_RADIUS: 2.7,
+    STAGGER: 0.18, BLEND_AT: 0.68,
+  }),
 
   /**
    * Ordem de EXIBIÇÃO, que não é a de geração: o quadro 03 vai ao centro e o
@@ -76,8 +83,7 @@ export const ABOUT_PANE = Object.freeze({
   TITLE: 'agent://blog',
   HUE: T.accent,
 
-  /** Herdado do banner (§8): o estado do blog, à direita da barra de título. */
-  STATUS: 'writing · soon',
+  STATUS: 'blog · online',
   STATUS_Y: GEO.DOT.CY + TYPO.BASELINE_NUDGE, // 17 — a linha de base do chrome
 
   /** Os parâmetros reais da conversão, à mostra: são lidos, não enfeite. */
@@ -116,14 +122,14 @@ export const aboutLayout = (artRows) => {
 }
 
 /**
- * Cadência: o comando, a varredura da arte, o segundo comando, e as linhas da
+ * Cadência: o comando, a formação dos retratos, o segundo comando, e as linhas da
  * caixa uma a uma. Sem fase de apagar — a última `values` congela, e só o
  * `repeatCount` do cursor continua (§0.3).
  */
 export const ABOUT_TIME = Object.freeze({
   CMD_AT: 0.1,          // a linha de comando, antes de tudo
-  ART_GAP: 0.2,         // do comando até a varredura começar
-  ART_DUR: 1.1,         // a arte descendo, como imagem que decodifica
+  ART_GAP: 0.2,         // do comando até as partículas começarem a convergir
+  ART_DUR: 2.8,         // convergência das partículas e chegada ao ASCII
   CMD2_GAP: 0.35,       // do fim da arte até o segundo comando
   BOX_GAP: 0.35,        // do comando até a primeira linha da caixa
   STEP: 0.4,            // de uma linha da caixa até a próxima
@@ -133,12 +139,4 @@ export const ABOUT_TIME = Object.freeze({
   CURSOR_FADE: 0.05,    // fade instantâneo; existe só pra manter keyTimes distintos
 })
 
-/**
- * O blog em si ainda não existe — é o que a barra de título diz. Até publicar,
- * o cartão aponta pro mesmo endereço do link "portfolio": é o único destino
- * real que já existe pra essa frente.
- *
- * TODO: trocar pela URL do blog assim que ele for ao ar, e espelhar a troca
- * no <a href> que envolve assets/about-blog.svg no README.
- */
-export const ABOUT_HREF = 'https://augustowestphal.netlify.app'
+export const ABOUT_HREF = 'https://www.augustowestphal.com.br/blog'

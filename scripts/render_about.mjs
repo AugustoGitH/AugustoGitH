@@ -6,9 +6,7 @@
  * local e à mão (§1.1). Aqui não se decodifica imagem nenhuma: o CI é Node
  * puro e só desenha o que já está medido.
  *
- * A arte desce por uma varredura só (um <clipPath> cuja altura abre), como uma
- * imagem decodificando no terminal. Depois o texto digita, com a mesma mecânica
- * de clip da Seção 1 e sem a fase de apagar: escreve uma vez e congela.
+ * As partículas convergem para a grade dos retratos. A legenda digita depois.
  *
  * Uso:
  *   node scripts/render_about.mjs
@@ -42,6 +40,53 @@ function montagem(dados) {
   })
   return Array.from({ length: dados.rows },
     (_, y) => quadros.map((q) => q[y]).join(sep))
+}
+
+/** Amostra a luminosidade da grade ASCII para que a nuvem forme as próprias fotos. */
+function formaRetratos(linhas, rampa, layout, arte, total) {
+  if (STATIC) return arte
+  const cfg = ASCII.PARTICLES
+  const trajetorias = Array.from({ length: cfg.GROUPS }, () => [])
+  const cellW = ASCII.W / linhas[0].length
+  let amostra = 0
+  for (let y = 0; y < linhas.length; y += cfg.ROW_STEP) {
+    const deslocamento = (y / cfg.ROW_STEP) % cfg.COL_STEP
+    for (let x = deslocamento; x < linhas[y].length; x += cfg.COL_STEP) {
+      const grupo = amostra++ % cfg.GROUPS
+      const intensidade = rampa.indexOf(linhas[y][x]) / (rampa.length - 1)
+      if (intensidade <= 0) continue
+      const raio = (cfg.MAX_RADIUS * Math.sqrt(intensidade)).toFixed(2)
+      const cx = Math.round(P.PAD + (x + 1 / 2) * cellW)
+      const cy = Math.round(layout.artTop + (y + 1 / 2) * ASCII.LINE_H)
+      // Um losango por amostra, com área proporcional à luminosidade.
+      trajetorias[grupo].push(`M${cx} ${cy}l${raio} -${raio} ${raio} ${raio} -${raio} ${raio}Z`)
+    }
+  }
+
+  const inicio = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP
+  const tempo = (fracao) => ((inicio + ATIME.ART_DUR * fracao) / total).toFixed(KEYTIME_DECIMALS)
+  const nuvem = trajetorias.map((particulas, i) => {
+    const dx = Math.round(cfg.SPREAD_X * Math.cos(i * cfg.ANGLE))
+    const dy = Math.round(cfg.SPREAD_Y * Math.sin(i * cfg.ANGLE))
+    const atraso = cfg.STAGGER * i / cfg.GROUPS
+    const movimento = tag('animateTransform', {
+      attributeName: 'transform', type: 'translate', begin: '0s', dur: `${total}s`,
+      values: `${dx} ${dy};${dx} ${dy};0 0;0 0`,
+      keyTimes: `0;${tempo(atraso)};${tempo(1 - cfg.STAGGER + atraso)};1`,
+      calcMode: 'spline', keySplines: '0 0 1 1;0.22 0.7 0.25 1;0 0 1 1', fill: 'freeze',
+    })
+    return tag('path', { d: particulas.join('') }, movimento)
+  }).join('\n')
+  const troca = (values, where) => animate({
+    attr: 'opacity', values, keyTimes: `0;${tempo(cfg.BLEND_AT)};${tempo(1)};1`,
+    dur: total, where, repeat: false,
+  })
+  const recorte = tag('clipPath', { id: 'campo' }, tag('rect', {
+    x: P.PAD, y: layout.artTop, width: ASCII.W, height: layout.artH,
+  }))
+  return recorte + tag('g', { 'clip-path': 'url(#campo)', fill: ASCII.FILL, opacity: 0 },
+    troca('1;1;0;0', 'sobre/nuvem') + nuvem) +
+    tag('g', {}, troca('0;0;1;1', 'sobre/retratos') + arte)
 }
 
 function cartao(dados) {
@@ -150,17 +195,6 @@ function cartao(dados) {
     { 'font-size': ASCII.FONT, textLength: ASCII.W, lengthAdjust: 'spacingAndGlyphs' },
   )).join('\n')
 
-  // A varredura: um clip só para as 52 fileiras. Altura no markup = revelado,
-  // então sem SMIL a montagem aparece inteira (§0.3).
-  const varredura = STATIC ? arte : tag('clipPath', { id: 'scan' }, tag('rect', {
-    x: P.PAD, y: L.artTop, width: ASCII.W, height: L.artH,
-  }, animate({
-    attr: 'height', values: `0;0;${L.artH};${L.artH}`,
-    keyTimes: `0;${kk(ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP)};` +
-              `${kk(ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP + ATIME.ART_DUR)};1`,
-    dur: total, where: 'sobre/varredura', repeat: false,
-  }))) + tag('g', { 'clip-path': 'url(#scan)' }, arte)
-
   const alt = `${P.TITLE} — três retratos de Augusto Caetano Westphal em montagem ` +
     `de caracteres, da mesma sessão: ${ASCII.ORDER.map((f) => f.alt).join('; ')}. ` +
     `${P.STATUS}. Sobre o blog: tecnologia, código, boas práticas e opiniões.`
@@ -172,7 +206,7 @@ function cartao(dados) {
     paneChrome(P.W, P.TITLE, P.HUE),
     // À direita da barra de título; ancorado no fim, não numa largura estimada.
     text(P.W - P.PAD, P.STATUS_Y, T.muted, P.STATUS, { 'text-anchor': 'end' }),
-    varredura,
+    formaRetratos(linhasArte, dados.ramp, L, arte, total),
     tag('rect', {
       x: P.PAD, y: L.boxY, width: P.W - P.PAD * 2, height: L.boxH,
       rx: P.BOX_RX, fill: T.chrome,
