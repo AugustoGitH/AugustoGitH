@@ -4,7 +4,7 @@
 
 <div align="center">
   <a href="https://www.augustowestphal.com.br/blog"><img src="./assets/about-blog.svg" width="820"
-       alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código e boas práticas. Partículas formam três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
+       alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código e boas práticas. Flashes revelam, da esquerda para a direita, três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
 </div>
 
 <br />

@@ -52,14 +52,6 @@ export const ASCII = Object.freeze({
   GUTTER: 2,                    // colunas em branco entre um quadro e o próximo
   W: GEO.CANVAS.W - PAD * 2,    // 796 — fixada por textLength, não medida
   FILL: T.ink,
-  PARTICLES: Object.freeze({
-    COL_STEP: 4, ROW_STEP: 2, GROUPS: 32,
-    // Ângulo áureo para distribuir direções sucessivas pelo círculo.
-    ANGLE: Math.PI * (3 - Math.sqrt(5)),
-    SPREAD_X: 165, SPREAD_Y: 84, MAX_RADIUS: 2.7,
-    STAGGER: 0.18, BLEND_AT: 0.68,
-  }),
-
   /**
    * Ordem de EXIBIÇÃO, que não é a de geração: o quadro 03 vai ao centro e o
    * 02 à direita. Herdada do banner (§8), junto com as descrições — o texto
@@ -126,10 +118,14 @@ export const aboutLayout = (artRows) => {
  * caixa uma a uma. Sem fase de apagar — a última `values` congela, e só o
  * `repeatCount` do cursor continua (§0.3).
  */
+const FLASH_STEP = 0.85   // intervalo entre dois disparos
+const FLASH_DECAY = 0.65  // do disparo até o fim do brilho
 export const ABOUT_TIME = Object.freeze({
   CMD_AT: 0.1,          // a linha de comando, antes de tudo
-  ART_GAP: 0.2,         // do comando até as partículas começarem a convergir
-  ART_DUR: 2.8,         // convergência das partículas e chegada ao ASCII
+  ART_GAP: 0.2,         // do comando até o primeiro disparo
+  FLASH_STEP, FLASH_DECAY,
+  FLASH_PEAK: 0.09,     // subida rápida, seguida de uma cauda mais suave
+  ART_DUR: (ASCII.ORDER.length - 1) * FLASH_STEP + FLASH_DECAY,
   CMD2_GAP: 0.35,       // do fim da arte até o segundo comando
   BOX_GAP: 0.35,        // do comando até a primeira linha da caixa
   STEP: 0.4,            // de uma linha da caixa até a próxima

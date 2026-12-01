@@ -6,7 +6,7 @@
  * local e à mão (§1.1). Aqui não se decodifica imagem nenhuma: o CI é Node
  * puro e só desenha o que já está medido.
  *
- * As partículas convergem para a grade dos retratos. A legenda digita depois.
+ * Um flash revela cada retrato da esquerda para a direita. A legenda digita depois.
  *
  * Uso:
  *   node scripts/render_about.mjs
@@ -28,7 +28,7 @@ const svgOpen = (w, h, label) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" ` +
   `viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">\n` +
   // Só a família: o tamanho vem por atributo (ver text() em lib/svg.mjs).
-    `<style>text{font-family:${TYPO.STACK}}</style>`
+    `<style>text{font-family:${TYPO.STACK}}@media(prefers-reduced-motion:reduce){.flash{display:none}}</style>`
 
 /** Une os três quadros numa linha só por fileira, com a calha entre eles. */
 function montagem(dados) {
@@ -42,51 +42,28 @@ function montagem(dados) {
     (_, y) => quadros.map((q) => q[y]).join(sep))
 }
 
-/** Amostra a luminosidade da grade ASCII para que a nuvem forme as próprias fotos. */
-function formaRetratos(linhas, rampa, layout, arte, total) {
-  if (STATIC) return arte
-  const cfg = ASCII.PARTICLES
-  const trajetorias = Array.from({ length: cfg.GROUPS }, () => [])
-  const cellW = ASCII.W / linhas[0].length
-  let amostra = 0
-  for (let y = 0; y < linhas.length; y += cfg.ROW_STEP) {
-    const deslocamento = (y / cfg.ROW_STEP) % cfg.COL_STEP
-    for (let x = deslocamento; x < linhas[y].length; x += cfg.COL_STEP) {
-      const grupo = amostra++ % cfg.GROUPS
-      const intensidade = rampa.indexOf(linhas[y][x]) / (rampa.length - 1)
-      if (intensidade <= 0) continue
-      const raio = (cfg.MAX_RADIUS * Math.sqrt(intensidade)).toFixed(2)
-      const cx = Math.round(P.PAD + (x + 1 / 2) * cellW)
-      const cy = Math.round(layout.artTop + (y + 1 / 2) * ASCII.LINE_H)
-      // Um losango por amostra, com área proporcional à luminosidade.
-      trajetorias[grupo].push(`M${cx} ${cy}l${raio} -${raio} ${raio} ${raio} -${raio} ${raio}Z`)
+/** A arte está pronta sob três véus; cada disparo revela um quadro. */
+function flashes(dados, layout, total) {
+  if (STATIC) return ''
+  const quantidade = ASCII.ORDER.length
+  const celula = ASCII.W / (quantidade * dados.cols + (quantidade - 1) * ASCII.GUTTER)
+  const brilho = tag('radialGradient', { id: 'luz', cx: '44%', cy: '38%', r: '78%' },
+    tag('stop', { offset: '0%', 'stop-color': T.ink }) +
+    tag('stop', { offset: '100%', 'stop-color': T.ink, 'stop-opacity': '0.12' }))
+  const quadros = ASCII.ORDER.map(({ id }, i) => {
+    const inicio = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP + i * ATIME.FLASH_STEP
+    const tempo = (offset) => ((inicio + offset) / total).toFixed(KEYTIME_DECIMALS)
+    const area = {
+      x: P.PAD + i * (dados.cols + ASCII.GUTTER) * celula, y: layout.artTop,
+      width: dados.cols * celula, height: layout.artH,
     }
-  }
-
-  const inicio = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP
-  const tempo = (fracao) => ((inicio + ATIME.ART_DUR * fracao) / total).toFixed(KEYTIME_DECIMALS)
-  const nuvem = trajetorias.map((particulas, i) => {
-    const dx = Math.round(cfg.SPREAD_X * Math.cos(i * cfg.ANGLE))
-    const dy = Math.round(cfg.SPREAD_Y * Math.sin(i * cfg.ANGLE))
-    const atraso = cfg.STAGGER * i / cfg.GROUPS
-    const movimento = tag('animateTransform', {
-      attributeName: 'transform', type: 'translate', begin: '0s', dur: `${total}s`,
-      values: `${dx} ${dy};${dx} ${dy};0 0;0 0`,
-      keyTimes: `0;${tempo(atraso)};${tempo(1 - cfg.STAGGER + atraso)};1`,
-      calcMode: 'spline', keySplines: '0 0 1 1;0.22 0.7 0.25 1;0 0 1 1', fill: 'freeze',
-    })
-    return tag('path', { d: particulas.join('') }, movimento)
-  }).join('\n')
-  const troca = (values, where) => animate({
-    attr: 'opacity', values, keyTimes: `0;${tempo(cfg.BLEND_AT)};${tempo(1)};1`,
-    dur: total, where, repeat: false,
+    const keyTimes = `0;${tempo(0)};${tempo(ATIME.FLASH_PEAK)};${tempo(ATIME.FLASH_DECAY)};1`
+    const camada = (fill, values, nome) => tag('rect', { ...area, fill, opacity: 0 },
+      animate({ attr: 'opacity', values, keyTimes, dur: total, repeat: false, where: `sobre/${id}/${nome}` }))
+    return camada(T.bg, '0.94;0.94;0;0;0', 'exposição') +
+      camada('url(#luz)', '0;0;0.68;0;0', 'luz')
   })
-  const recorte = tag('clipPath', { id: 'campo' }, tag('rect', {
-    x: P.PAD, y: layout.artTop, width: ASCII.W, height: layout.artH,
-  }))
-  return recorte + tag('g', { 'clip-path': 'url(#campo)', fill: ASCII.FILL, opacity: 0 },
-    troca('1;1;0;0', 'sobre/nuvem') + nuvem) +
-    tag('g', {}, troca('0;0;1;1', 'sobre/retratos') + arte)
+  return tag('defs', {}, brilho) + tag('g', { class: 'flash' }, quadros.join('\n'))
 }
 
 function cartao(dados) {
@@ -206,7 +183,8 @@ function cartao(dados) {
     paneChrome(P.W, P.TITLE, P.HUE),
     // À direita da barra de título; ancorado no fim, não numa largura estimada.
     text(P.W - P.PAD, P.STATUS_Y, T.muted, P.STATUS, { 'text-anchor': 'end' }),
-    formaRetratos(linhasArte, dados.ramp, L, arte, total),
+    arte,
+    flashes(dados, L, total),
     tag('rect', {
       x: P.PAD, y: L.boxY, width: P.W - P.PAD * 2, height: L.boxH,
       rx: P.BOX_RX, fill: T.chrome,
