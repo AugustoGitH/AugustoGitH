@@ -4,24 +4,24 @@
 
 <div align="center">
   <a href="https://www.augustowestphal.com.br/blog"><img src="./assets/about-blog.svg" width="820"
-       alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código e boas práticas. Flashes revelam, da esquerda para a direita, três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
+       alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código, boas práticas e opiniões. Flashes revelam, da esquerda para a direita, três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
 </div>
 
 ## Augusto Westphal · Desenvolvedor full stack
 
 Desenvolvo aplicações web em TypeScript. Gosto de acompanhar uma funcionalidade inteira, da tela que a pessoa usa até a API que valida e salva os dados. Já trabalhei com produtos de gestão financeira, nutrição e atendimento pelo WhatsApp.
 
-<h3><img src="./assets/skill-interfaces.svg" alt="Interfaces web — React, Next.js e TypeScript." width="820" /></h3>
+<h3><img src="./assets/skill-interfaces.svg" alt="Interfaces web — React, Next.js e TypeScript. Retrato de perfil com uma moldura luminosa." width="820" /></h3>
 
 No [BudgetXpert](https://budgetxpert.com/br), trabalho nas telas que as equipes financeiras usam para gerir orçamentos. Uso React e Next.js para construir as interações, GraphQL para buscar os dados e Storybook para trabalhar nos componentes isoladamente.
 
-<h3><img src="./assets/skill-apis.svg" alt="APIs e dados — NestJS, GraphQL e PostgreSQL." width="820" /></h3>
+<h3><img src="./assets/skill-apis.svg" alt="APIs e dados — NestJS, GraphQL e PostgreSQL. Um arco de luz conecta dois blocos." width="820" /></h3>
 
 Na [Saludii Nutrition](https://saludii.com/para-nutricionistas#nutritionSection), desenvolvi funcionalidades para nutricionistas, pacientes e empresas. Trabalhei tanto nas telas quanto nas operações GraphQL que consultam e atualizam o PostgreSQL com Prisma.
 
 No **ZapFlow**, integrei o WhatsApp Business a um CRM. Implementei chat, automações e envio de mensagens em massa usando uma API REST em NestJS e persistência em PostgreSQL.
 
-<h3><img src="./assets/skill-qualidade.svg" alt="Qualidade de software — Testes automatizados e revisão de código." width="820" /></h3>
+<h3><img src="./assets/skill-qualidade.svg" alt="Qualidade de software — Testes automatizados e revisão de código. Retrato com uma lupa iluminada." width="820" /></h3>
 
 Escrevo testes para as regras que precisam continuar valendo quando o código muda. Um exemplo está no meu blog. O artigo publicado deve trazer a capa para quem lê e manter o identificador interno da mídia fora da resposta da API.
 
