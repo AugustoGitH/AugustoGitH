@@ -7,57 +7,24 @@
        alt="Leia o blog de Augusto Caetano Westphal sobre tecnologia, código e boas práticas. Flashes revelam, da esquerda para a direita, três retratos em ASCII: Augusto agachado com um asterisco luminoso, entre dois símbolos e deitado de lado no banco." /></a>
 </div>
 
-<br />
-<br />
+## Augusto Westphal · Desenvolvedor full stack
 
-<!-- ══════════════════ 01 · APRESENTAÇÃO ══════════════════ -->
+Desenvolvo aplicações web em TypeScript. Gosto de acompanhar uma funcionalidade inteira, da tela que a pessoa usa até a API que valida e salva os dados. Já trabalhei com produtos de gestão financeira, nutrição e atendimento pelo WhatsApp.
 
-<div align="center">
-  <img src="./assets/agents-grid.svg" width="820"
-       alt="Quatro agentes de terminal se revezando para apresentar Augusto Caetano Westphal: identidade, números do perfil, stack e contato." />
-</div>
+<h3><img src="./assets/skill-interfaces.svg" alt="Interfaces web — React, Next.js e TypeScript." width="820" /></h3>
 
-<br />
-<br />
+No [BudgetXpert](https://budgetxpert.com/br), trabalho nas telas que as equipes financeiras usam para gerir orçamentos. Uso React e Next.js para construir as interações, GraphQL para buscar os dados e Storybook para trabalhar nos componentes isoladamente.
 
-<!-- ══════════════════ 02 · COMMITS ══════════════════ -->
+<h3><img src="./assets/skill-apis.svg" alt="APIs e dados — NestJS, GraphQL e PostgreSQL." width="820" /></h3>
 
-<div align="center">
-  <img src="./assets/commit-city.svg" width="820"
-       alt="$ git log --graph --since=1.year — skyline neon das contribuições de setembro de 2025 a setembro de 2026: 53 semanas, 306 de 365 dias ativos, pico semanal de 201." />
-</div>
+Na [Saludii Nutrition](https://saludii.com/para-nutricionistas#nutritionSection), desenvolvi funcionalidades para nutricionistas, pacientes e empresas. Trabalhei tanto nas telas quanto nas operações GraphQL que consultam e atualizam o PostgreSQL com Prisma.
 
-<br />
-<br />
+No **ZapFlow**, integrei o WhatsApp Business a um CRM. Implementei chat, automações e envio de mensagens em massa usando uma API REST em NestJS e persistência em PostgreSQL.
 
-<!-- ══════════════════ 03 · STACKS ══════════════════ -->
+<h3><img src="./assets/skill-qualidade.svg" alt="Qualidade de software — Testes automatizados e revisão de código." width="820" /></h3>
 
-<div align="center">
-  <img src="./assets/stack-well.svg" width="820"
-       alt="$ tree ./tech-stack --depth=1 — 33 tecnologias empilhadas como peças neon de Tetris. Linguagens: JavaScript e TypeScript. Front-end: HTML, CSS, Sass, Next.js, React.js, jQuery, Bootstrap, Tailwind, MUI e Apollo. Back-end: Node.js, Express.js, Nest.js, Firestore, Firebase Storage, GraphQL, Prisma, Sequelize e TypeORM. Bancos: MySQL, PostgreSQL e MongoDB. Testes: Mocha, Chai, Stubs, Spies, Jest, Vitest, React Testing Library, Robot Framework e Selenium." />
-</div>
+Escrevo testes para as regras que precisam continuar valendo quando o código muda. Um exemplo está no meu blog. O artigo publicado deve trazer a capa para quem lê e manter o identificador interno da mídia fora da resposta da API.
 
-<br />
-<br />
+Na [Tech Legion](https://github.com/techlegionbr/site-techlegion--frontend), desenvolvi o blog, o painel de publicação e as permissões de acesso. Também liderei uma equipe de voluntários, revisei código e conduzi conversas técnicas sobre as entregas.
 
-<!-- ══════════════════ 04 · PROJETOS ══════════════════ -->
-
-<div align="center">
-
-| Projeto | Descrição | Stack | Período |
-| :--- | :--- | :--- | :--- |
-| [**BudgetXpert**](https://budgetxpert.com/br) | Evoluí 2 frentes do SaaS financeiro — produtividade e experiência do usuário — entregando continuamente novas funcionalidades e melhorias nos fluxos de gestão orçamentária. | Next.js · React · TypeScript · GraphQL · Storybook | set/2024 – atual |
-| [**Saludii Nutrition**](https://saludii.com/para-nutricionistas#nutritionSection) | Ampliei a cobertura da plataforma para 3 públicos — nutricionistas, pacientes e empresas — desenvolvendo funcionalidades de ponta a ponta no frontend e backend. | Redwood.js · GraphQL · Prisma · PostgreSQL | abr/2024 – abr/2025 |
-| **Zap Flow** | Centralizei 3 operações do WhatsApp Business — chat, automações e mensagens em massa — construindo um CRM SaaS com frontend, API e persistência de dados. | Next.js · NestJS · PostgreSQL · REST API | mai/2023 – dez/2023 |
-| [**Tech Legion**](https://github.com/techlegionbr/site-techlegion--frontend) | Entreguei sozinho um site institucional completo, cobrindo 3 pilares — acesso, permissões e conteúdo — ao construir do zero autenticação, autorização e um blog. | React · Next.js · REST API | mar/2023 – mar/2024 |
-
-</div>
-
-<br />
-<br />
-
-<!-- ══════════════════ 05 · LINKS ══════════════════ -->
-
-<!-- sem espaço entre as tags: o branco entre <img> inline viraria medianiz
-     do navegador e a fileira não fecharia nos 820 do terminal abaixo -->
-<p align="center"><a href="https://www.augustowestphal.com.br/"><img src="./assets/link-portfolio.svg" width="205" alt="portfolio — www.augustowestphal.com.br" /></a><a href="https://www.linkedin.com/in/augusto-westphal/"><img src="./assets/link-linkedin.svg" width="205" alt="linkedin — linkedin.com/in/augusto-westphal" /></a><a href="https://github.com/AugustoGitH"><img src="./assets/link-github.svg" width="205" alt="github — github.com/AugustoGitH" /></a><a href="mailto:augustoc.westphal.ltda@gmail.com"><img src="./assets/link-email.svg" width="205" alt="email — augustoc.westphal.ltda@gmail.com" /></a></p>
+**Contato** · [Portfólio](https://www.augustowestphal.com.br/) · [Blog](https://www.augustowestphal.com.br/blog) · [LinkedIn](https://www.linkedin.com/in/augusto-westphal/) · [GitHub](https://github.com/AugustoGitH) · [E-mail](mailto:augustoc.westphal.ltda@gmail.com)

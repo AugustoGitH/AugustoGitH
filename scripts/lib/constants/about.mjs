@@ -136,3 +136,13 @@ export const ABOUT_TIME = Object.freeze({
 })
 
 export const ABOUT_HREF = 'https://www.augustowestphal.com.br/blog'
+
+/** As faixas usam os mesmos retratos e a mesma exposição da abertura. */
+export const SKILLS = Object.freeze({
+  WIDTH: ABOUT_PANE.W, PHOTO: 148, INSET: 24, TITLE_Y: 81, STACK_Y: 119, TITLE_SIZE: 35,
+  SECTIONS: [
+    { id: 'interfaces', title: 'Interfaces web', stack: 'React · Next.js · TypeScript' },
+    { id: 'apis', title: 'APIs e dados', stack: 'NestJS · GraphQL · PostgreSQL' },
+    { id: 'qualidade', title: 'Qualidade de software', stack: 'Testes automatizados · Revisão de código' },
+  ],
+})

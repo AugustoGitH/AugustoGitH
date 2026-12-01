@@ -21,7 +21,7 @@ import { assertWidth, assertAsciiGrid, assertBudget } from './lib/assert.mjs'
 import { tag, text, animate } from './lib/svg.mjs'
 import { paneFrame, paneChrome } from './lib/pane.mjs'
 
-const OUT = 'assets/about-blog.svg'
+import { SKILLS } from './lib/constants/about.mjs'
 const STATIC = process.env.STATIC === '1'
 
 const svgOpen = (w, h, label) =>
@@ -43,23 +43,17 @@ function montagem(dados) {
 }
 
 /** A arte está pronta sob três véus; cada disparo revela um quadro. */
-function flashes(dados, layout, total) {
+function flashes(areas, total, primeiro = 0) {
   if (STATIC) return ''
-  const quantidade = ASCII.ORDER.length
-  const celula = ASCII.W / (quantidade * dados.cols + (quantidade - 1) * ASCII.GUTTER)
   const brilho = tag('radialGradient', { id: 'luz', cx: '44%', cy: '38%', r: '78%' },
     tag('stop', { offset: '0%', 'stop-color': T.ink }) +
     tag('stop', { offset: '100%', 'stop-color': T.ink, 'stop-opacity': '0.12' }))
-  const quadros = ASCII.ORDER.map(({ id }, i) => {
-    const inicio = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP + i * ATIME.FLASH_STEP
+  const quadros = areas.map((area, i) => {
+    const inicio = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP + (primeiro + i) * ATIME.FLASH_STEP
     const tempo = (offset) => ((inicio + offset) / total).toFixed(KEYTIME_DECIMALS)
-    const area = {
-      x: P.PAD + i * (dados.cols + ASCII.GUTTER) * celula, y: layout.artTop,
-      width: dados.cols * celula, height: layout.artH,
-    }
     const keyTimes = `0;${tempo(0)};${tempo(ATIME.FLASH_PEAK)};${tempo(ATIME.FLASH_DECAY)};1`
     const camada = (fill, values, nome) => tag('rect', { ...area, fill, opacity: 0 },
-      animate({ attr: 'opacity', values, keyTimes, dur: total, repeat: false, where: `sobre/${id}/${nome}` }))
+      animate({ attr: 'opacity', values, keyTimes, dur: total, repeat: false, where: `sobre/${i}/${nome}` }))
     return camada(T.bg, '0.94;0.94;0;0;0', 'exposição') +
       camada('url(#luz)', '0;0;0.68;0;0', 'luz')
   })
@@ -172,6 +166,12 @@ function cartao(dados) {
     { 'font-size': ASCII.FONT, textLength: ASCII.W, lengthAdjust: 'spacingAndGlyphs' },
   )).join('\n')
 
+  const celula = ASCII.W / linhasArte[0].length
+  const areas = ASCII.ORDER.map((_, i) => ({
+    x: P.PAD + i * (dados.cols + ASCII.GUTTER) * celula, y: L.artTop,
+    width: dados.cols * celula, height: L.artH,
+  }))
+
   const alt = `${P.TITLE} — três retratos de Augusto Caetano Westphal em montagem ` +
     `de caracteres, da mesma sessão: ${ASCII.ORDER.map((f) => f.alt).join('; ')}. ` +
     `${P.STATUS}. Sobre o blog: tecnologia, código, boas práticas e opiniões.`
@@ -184,7 +184,7 @@ function cartao(dados) {
     // À direita da barra de título; ancorado no fim, não numa largura estimada.
     text(P.W - P.PAD, P.STATUS_Y, T.muted, P.STATUS, { 'text-anchor': 'end' }),
     arte,
-    flashes(dados, L, total),
+    flashes(areas, total),
     tag('rect', {
       x: P.PAD, y: L.boxY, width: P.W - P.PAD * 2, height: L.boxH,
       rx: P.BOX_RX, fill: T.chrome,
@@ -194,16 +194,33 @@ function cartao(dados) {
   ].join('\n')
 }
 
+function faixa(dados, secao, i) {
+  const { WIDTH, PHOTO, INSET, TITLE_Y, STACK_Y, TITLE_SIZE } = SKILLS
+  const h = P.CHROME_H + PHOTO
+  const area = { x: WIDTH - PHOTO - P.PAD, y: P.CHROME_H, width: PHOTO, height: PHOTO }
+  const linhas = dados.frames[ASCII.ORDER[i].id]
+  const alturaLinha = PHOTO / linhas.length
+  const retrato = linhas.map((linha, y) => text(area.x, area.y + (y + 1) * alturaLinha,
+    ASCII.FILL, linha, { 'font-size': alturaLinha, textLength: PHOTO, lengthAdjust: 'spacingAndGlyphs' }))
+  const total = ATIME.CMD_AT + ATIME.DUR + ATIME.ART_GAP + ATIME.ART_DUR + ATIME.TRAIL_PAD
+  return [
+    svgOpen(WIDTH, h, secao.title), paneFrame(WIDTH, h), paneChrome(WIDTH, 'perfil://habilidades', P.HUE),
+    text(INSET, TITLE_Y, T.ink, secao.title, { 'font-size': TITLE_SIZE, 'font-weight': TYPO.SECTION_WEIGHT }),
+    text(INSET, STACK_Y, T.accent, secao.stack, { 'font-size': TYPO.SIZE.section }),
+    ...retrato, flashes([area], total, i), '</svg>',
+  ].join('\n')
+}
+
+function salvar(nome, svg) {
+  assertBudget(svg)
+  writeFileSync(`assets/${nome}.svg`, svg + '\n', 'utf8')
+}
+
 const main = () => {
   const dados = JSON.parse(readFileSync(ASCII.SRC, 'utf8'))
-  console.log(`-> lido ${ASCII.SRC} | ${dados.cols}x${dados.rows} por quadro, gama ${dados.gamma}`)
-
-  const svg = cartao(dados)
   mkdirSync('assets', { recursive: true })
-  const b = assertBudget(svg)
-  writeFileSync(OUT, svg + '\n', 'utf8')
-  console.log(`-> ${OUT} ${P.W}x${aboutLayout(dados.rows).H} | ` +
-    `${b.bytes} bytes, ${b.animates} animações${STATIC ? ' (estático)' : ''}`)
+  salvar('about-blog', cartao(dados))
+  SKILLS.SECTIONS.forEach((secao, i) => salvar(`skill-${secao.id}`, faixa(dados, secao, i)))
 }
 
 try { main() } catch (e) { console.error('!', e.message); process.exit(1) }
