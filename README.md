@@ -13,7 +13,7 @@ Desenvolvo aplicações web em TypeScript. Gosto de acompanhar uma funcionalidad
 
 <h3><img src="./assets/skill-interfaces.svg" alt="Interfaces web — React, Next.js e TypeScript. Retrato de perfil com uma moldura luminosa." width="820" /></h3>
 
-No [BudgetXpert](https://budgetxpert.com/br), trabalho nas telas que as equipes financeiras usam para gerir orçamentos. Uso React e Next.js para construir as interações, GraphQL para buscar os dados e Storybook para trabalhar nos componentes isoladamente.
+No [BudgetXpert](https://budgetxpert.com/br), desenvolvo funcionalidades para a gestão de orçamentos das equipes financeiras. Uso React, Next.js e Storybook nas interfaces e também atuo no backend, com SQL Server. Trabalho na integração de IA ao chat da plataforma, na orquestração de agentes e no desenvolvimento de servidores MCP.
 
 <h3><img src="./assets/skill-apis.svg" alt="APIs e dados — NestJS, GraphQL e PostgreSQL. Um arco de luz conecta dois blocos." width="820" /></h3>
 
